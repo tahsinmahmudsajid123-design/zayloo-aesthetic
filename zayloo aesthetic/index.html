@@ -8,19 +8,17 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body {
       background:
-        radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.12), transparent 45%),
+        radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.14), transparent 45%),
         #09090c;
       color: #f4f4f6;
       padding-bottom: 64px;
     }
 
-    /* Subtle top accent */
     .top-bar {
       height: 3px;
       background: linear-gradient(90deg, #27272a, #a855f7, #e4e4e7, #a855f7, #27272a);
     }
 
-    /* Header */
     header {
       text-align: center;
       padding: 34px 16px 24px;
@@ -34,10 +32,9 @@
       color: #fff;
       text-shadow: 0 0 24px rgba(168, 85, 247, 0.25);
     }
-    .subtitle { color: #e4e4e7; margin-top: 6px; font-size: 0.98rem; font-weight: 500; }
+    .subtitle { color: #e4e4e7; margin-top: 6px; font-size: 1rem; font-weight: 600; }
     .categories-sub { color: #9494a6; font-size: 0.84rem; margin-top: 4px; }
 
-    /* 2-Row Price & Delivery Badge (No Combo) */
     .badge-wrap {
       display: inline-flex;
       flex-direction: column;
@@ -70,7 +67,6 @@
       border-radius: 999px;
     }
 
-    /* Category Filter */
     .categories {
       display: flex;
       justify-content: center;
@@ -95,7 +91,6 @@
       font-weight: 600;
     }
 
-    /* 2-Column Grid (Mobile + PC) */
     .grid {
       max-width: 920px;
       margin: 0 auto;
@@ -168,7 +163,6 @@
       cursor: pointer;
     }
 
-    /* Product Detail Modal Popup */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -266,7 +260,6 @@
       cursor: pointer;
     }
 
-    /* Footer & Locked Admin Panel */
     footer {
       max-width: 920px;
       margin: 36px auto 0;
@@ -368,7 +361,6 @@
 
   <div class="grid" id="productGrid"></div>
 
-  <!-- Product Detail & Order Modal -->
   <div class="modal-overlay" id="productModal" onclick="closeModalOutside(event)">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal()">&times;</button>
@@ -385,6 +377,8 @@
           <option value="1">1 Piece</option>
           <option value="2">2 Pieces</option>
           <option value="3">3 Pieces</option>
+          <option value="4">4 Pieces</option>
+          <option value="5">5 Pieces</option>
         </select>
 
         <label>Delivery Zone</label>
@@ -478,7 +472,7 @@
   <script>
     const WHATSAPP_NUMBER = "8801XXXXXXXXX";
     const ADMIN_PIN = "2026";
-    const STORAGE_KEY = "zaylo_products_v4";
+    const STORAGE_KEY = "zaylo_products_v5";
 
     const DEFAULT_PRODUCTS = [
       {
@@ -614,6 +608,7 @@
       document.getElementById("modalTitle").innerText = found.name;
       document.getElementById("modalPrice").innerText = toBanglaDigits(found.price) + "৳";
       document.getElementById("modalDesc").innerText = found.desc || "Premium aesthetic accessory.";
+      document.getElementById("prodQty").value = "1";
 
       calcTotal();
       document.getElementById("productModal").classList.add("open");
