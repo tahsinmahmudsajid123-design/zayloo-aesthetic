@@ -58,9 +58,9 @@
       font-weight: 600;
     }
 
-    /* 2-Column Grid (Mobile + Desktop) */
+    /* 2-Column Grid (Mobile + PC) */
     .grid {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 0 12px;
       display: grid;
@@ -78,15 +78,23 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      cursor: pointer;
+      transition: border-color 0.2s;
     }
-    .card img {
+    .card:hover { border-color: #4f4f63; }
+    .card-media {
       width: 100%;
-      height: 165px;
-      object-fit: cover;
-      background: #1c1c24;
+      aspect-ratio: 4 / 5;
+      background: #14141b;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    @media (min-width: 768px) {
-      .card img { height: 230px; }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
     .card-body {
       padding: 11px;
@@ -118,19 +126,74 @@
       font-size: 0.86rem;
       cursor: pointer;
     }
-    .order-btn:hover { background: #d4d4d8; }
 
-    /* Order Section */
-    .order-box {
-      max-width: 520px;
-      margin: 36px auto 0;
-      padding: 22px 18px;
-      background: #121218;
-      border: 1px solid #2a2a36;
-      border-radius: 14px;
+    /* Product Detail Modal Popup */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
     }
-    .order-box h2 { font-size: 1.25rem; margin-bottom: 14px; text-align: center; }
-    label { display: block; font-size: 0.84rem; color: #a1a1aa; margin: 11px 0 4px; }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #121218;
+      border: 1px solid #2e2e3d;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 92vh;
+      overflow-y: auto;
+      position: relative;
+      padding-bottom: 18px;
+    }
+    .modal-close {
+      position: sticky;
+      top: 10px;
+      float: right;
+      margin: 10px 10px 0 0;
+      background: rgba(0,0,0,0.75);
+      color: #fff;
+      border: 1px solid #3f3f52;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .carousel-wrap {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      background: #14141b;
+      margin-top: -44px;
+    }
+    .carousel-wrap img {
+      min-width: 100%;
+      max-height: 380px;
+      aspect-ratio: 4 / 5;
+      scroll-snap-align: center;
+    }
+    .swipe-hint {
+      text-align: center;
+      font-size: 0.72rem;
+      color: #8c8c9a;
+      padding: 6px;
+      background: #16161f;
+    }
+
+    .modal-content { padding: 14px 18px 0; }
+    .modal-title { font-size: 1.25rem; font-weight: 700; color: #fff; }
+    .modal-price { font-size: 1.15rem; font-weight: 700; color: #22c55e; margin-top: 4px; }
+    .modal-desc { font-size: 0.86rem; color: #a1a1aa; line-height: 1.45; margin: 10px 0 14px; border-bottom: 1px solid #22222d; padding-bottom: 12px; }
+
+    label { display: block; font-size: 0.82rem; color: #a1a1aa; margin: 10px 0 4px; }
     input, select, textarea {
       width: 100%;
       padding: 10px 12px;
@@ -141,8 +204,8 @@
       font-size: 0.92rem;
     }
     .total-box {
-      margin-top: 16px;
-      padding: 13px;
+      margin-top: 14px;
+      padding: 12px;
       background: #181822;
       border-radius: 8px;
       display: flex;
@@ -151,7 +214,7 @@
     }
     .submit-btn {
       width: 100%;
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 12px;
       background: #22c55e;
       color: #052e16;
@@ -161,12 +224,11 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .note { text-align: center; font-size: 0.78rem; color: #71717a; margin-top: 10px; }
 
     /* Footer & Locked Admin Panel */
     footer {
-      max-width: 900px;
-      margin: 32px auto 0;
+      max-width: 920px;
+      margin: 36px auto 0;
       padding: 0 16px;
       text-align: center;
       color: #71717a;
@@ -184,7 +246,7 @@
     }
     .admin-panel {
       display: none;
-      max-width: 680px;
+      max-width: 720px;
       margin: 18px auto 0;
       padding: 18px;
       background: #14141d;
@@ -202,7 +264,7 @@
       background: #22222e;
       color: #fff;
       cursor: pointer;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
     }
     .admin-list-item {
@@ -211,7 +273,28 @@
       align-items: center;
       padding: 8px 0;
       border-bottom: 1px solid #242430;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
+      gap: 8px;
+    }
+    .preview-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .preview-strip img {
+      width: 64px;
+      height: 76px;
+      border-radius: 6px;
+      border: 1px solid #3f3f52;
+      object-fit: cover;
+    }
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: #71717a;
+      padding: 40px 10px;
+      font-size: 0.92rem;
     }
   </style>
 </head>
@@ -220,7 +303,7 @@
   <header>
     <h1>Zaylo Aesthetics</h1>
     <p class="subtitle">Gothic &amp; Y2K Accessories</p>
-    <p class="categories-sub">Chains • Lockets • Bracelets • Rings • Earrings</p>
+    <p class="categories-sub">Chains • Pendants • Bracelets • Rings • Earrings</p>
     <div class="badge-wrap">
       <div class="badge-row-top">Single ২৫০৳ &nbsp;|&nbsp; 2-Piece Combo ৪৫০৳</div>
       <div class="badge-row-bottom">Inside Dhaka ৭০৳ &nbsp;|&nbsp; Outside Dhaka ১২০৳</div>
@@ -229,47 +312,56 @@
 
   <div class="categories">
     <button class="cat-btn active" onclick="filterCat('all', this)">All</button>
-    <button class="cat-btn" onclick="filterCat('gothic', this)">Gothic / Cross</button>
-    <button class="cat-btn" onclick="filterCat('islamic', this)">Ayatul Kursi</button>
-    <button class="cat-btn" onclick="filterCat('minimal', this)">Sword / Minimal</button>
+    <button class="cat-btn" onclick="filterCat('chains', this)">Chains</button>
+    <button class="cat-btn" onclick="filterCat('pendants', this)">Pendants</button>
+    <button class="cat-btn" onclick="filterCat('bracelets', this)">Bracelets</button>
+    <button class="cat-btn" onclick="filterCat('rings', this)">Rings</button>
+    <button class="cat-btn" onclick="filterCat('earrings', this)">Earrings</button>
   </div>
 
   <div class="grid" id="productGrid"></div>
 
-  <div class="order-box" id="orderForm">
-    <h2>Quick Order (COD &amp; Support)</h2>
+  <!-- Product Detail & Order Modal -->
+  <div class="modal-overlay" id="productModal" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div class="carousel-wrap" id="modalCarousel"></div>
+      <div class="swipe-hint" id="swipeHint">Swipe left/right to see more photos &rarr;</div>
 
-    <label>Selected Product</label>
-    <input type="text" id="designName" readonly />
+      <div class="modal-content">
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-price" id="modalPrice"></div>
+        <div class="modal-desc" id="modalDesc"></div>
 
-    <label>Quantity / Package</label>
-    <select id="prodQty" onchange="calcTotal()">
-      <option value="1">1 Piece</option>
-      <option value="2">2 Pieces (Combo rule if ২৫০৳)</option>
-    </select>
+        <label>Quantity / Package</label>
+        <select id="prodQty" onchange="calcTotal()">
+          <option value="1">1 Piece</option>
+          <option value="2">2 Pieces (Combo rule if ২৫০৳)</option>
+        </select>
 
-    <label>Delivery Zone</label>
-    <select id="deliveryArea" onchange="calcTotal()">
-      <option value="70">Inside Dhaka — ৭০৳</option>
-      <option value="120">Outside Dhaka — ১২০৳</option>
-    </select>
+        <label>Delivery Zone</label>
+        <select id="deliveryArea" onchange="calcTotal()">
+          <option value="70">Inside Dhaka — ৭০৳</option>
+          <option value="120">Outside Dhaka — ১২০৳</option>
+        </select>
 
-    <label>Full Name</label>
-    <input type="text" id="custName" placeholder="Your name" />
+        <label>Full Name</label>
+        <input type="text" id="custName" placeholder="Your name" />
 
-    <label>Phone Number</label>
-    <input type="tel" id="custPhone" placeholder="01XXXXXXXXX" />
+        <label>Phone Number</label>
+        <input type="tel" id="custPhone" placeholder="01XXXXXXXXX" />
 
-    <label>Full Address</label>
-    <textarea id="custAddr" rows="2" placeholder="House, Road, Area, District"></textarea>
+        <label>Full Address</label>
+        <textarea id="custAddr" rows="2" placeholder="House, Road, Area, District"></textarea>
 
-    <div class="total-box">
-      <span>Total (COD):</span>
-      <span id="totalText">৩২০৳</span>
+        <div class="total-box">
+          <span>Total (COD):</span>
+          <span id="totalText">৩২০৳</span>
+        </div>
+
+        <button class="submit-btn" onclick="sendWhatsApp()">Order on WhatsApp</button>
+      </div>
     </div>
-
-    <button class="submit-btn" onclick="sendWhatsApp()">Order on WhatsApp</button>
-    <p class="note">Customers cannot edit products or prices. Orders go straight to WhatsApp.</p>
   </div>
 
   <footer>
@@ -284,24 +376,45 @@
           <input type="text" id="admName" placeholder="e.g. Gothic Cross Pendant" />
         </div>
         <div>
-          <label>Price (BDT number, e.g. 350)</label>
+          <label>Price (Number only, e.g. 350)</label>
           <input type="number" id="admPrice" placeholder="250" />
         </div>
         <div>
           <label>Category</label>
           <select id="admCat">
-            <option value="gothic">gothic</option>
-            <option value="islamic">islamic</option>
-            <option value="minimal">minimal</option>
+            <option value="chains">Chains</option>
+            <option value="pendants">Pendants</option>
+            <option value="bracelets">Bracelets</option>
+            <option value="rings">Rings</option>
+            <option value="earrings">Earrings</option>
           </select>
         </div>
         <div>
-          <label>Image Filename (in repo root)</label>
-          <input type="text" id="admImg" placeholder="black cross locket.jpg" />
+          <label>Fit Mode (No Crop vs Full Fill)</label>
+          <select id="admFit">
+            <option value="contain">Full Photo (No Crop - Best for PC)</option>
+            <option value="cover">Fill Box (Crop)</option>
+          </select>
+        </div>
+        <div>
+          <label>X Axis (Left 0% - Right 100%)</label>
+          <input type="number" id="admX" value="50" min="0" max="100" />
+        </div>
+        <div>
+          <label>Y Axis (Top 0% - Bottom 100%)</label>
+          <input type="number" id="admY" value="50" min="0" max="100" />
         </div>
       </div>
-      <label>Description</label>
-      <input type="text" id="admDesc" placeholder="Short product description" />
+
+      <label>Upload Photos from Device (Select 1-3 photos)</label>
+      <input type="file" id="admFileInput" accept="image/*" multiple onchange="handleFileUpload(event)" />
+      <div class="preview-strip" id="admPreview"></div>
+
+      <label>OR Image Filenames in GitHub (comma separated)</label>
+      <input type="text" id="admImgs" placeholder="black cross locket.jpg, cross 2.jpg" />
+
+      <label>Full Description</label>
+      <textarea id="admDesc" rows="2" placeholder="Write material, size, chain length, etc."></textarea>
 
       <div class="admin-actions">
         <button class="btn-sm" onclick="addOrSaveProduct()">Save Product</button>
@@ -309,22 +422,72 @@
         <button class="btn-sm" onclick="resetDefaultProducts()">Reset to Default</button>
         <button class="btn-sm" onclick="lockAdmin()">Lock</button>
       </div>
-      <textarea id="exportBox" rows="3" style="margin-top:10px; font-size:0.75rem;" placeholder="JSON export appears here so you can paste into GitHub if needed"></textarea>
+      <textarea id="exportBox" rows="3" style="margin-top:10px; font-size:0.75rem;" placeholder="JSON export appears here"></textarea>
       <div id="adminList" style="margin-top:12px;"></div>
     </div>
   </footer>
 
   <script>
     const WHATSAPP_NUMBER = "8801XXXXXXXXX";
-    const ADMIN_PIN = "2026"; // Change this to your own PIN
-    const STORAGE_KEY = "zaylo_products_v1";
+    const ADMIN_PIN = "2026";
+    const STORAGE_KEY = "zaylo_products_v3";
 
     const DEFAULT_PRODUCTS = [
-      { id: 1, name: "Gothic Cross Pendant", price: 250, cat: "gothic", img: "black cross locket.jpg", desc: "Matte black stainless steel cross pendant." },
-      { id: 2, name: "Sword Locket", price: 250, cat: "minimal", img: "sword locket.jpg", desc: "Y2K sword pendant with chain." },
-      { id: 3, name: "Ayatul Kursi Locket", price: 250, cat: "islamic", img: "ayatul kursi locket.jpg", desc: "Engraved Ayatul Kursi pendant." },
-      { id: 4, name: "Ayatul Kursi Black", price: 250, cat: "islamic", img: "ayatul kursi black.jpg", desc: "Dark finish Islamic locket." },
-      { id: 5, name: "BY Locket", price: 250, cat: "minimal", img: "by locket.jpg", desc: "Minimal streetwear pendant." }
+      {
+        id: 1,
+        name: "Gothic Cross Pendant",
+        price: 250,
+        cat: "pendants",
+        fit: "contain",
+        x: 50,
+        y: 50,
+        imgs: ["black cross locket.jpg"],
+        desc: "Matte black stainless steel cross pendant with durable chain."
+      },
+      {
+        id: 2,
+        name: "Sword Locket",
+        price: 250,
+        cat: "pendants",
+        fit: "contain",
+        x: 50,
+        y: 50,
+        imgs: ["sword locket.jpg"],
+        desc: "Y2K sword pendant with sleek metallic finish."
+      },
+      {
+        id: 3,
+        name: "Ayatul Kursi Locket",
+        price: 250,
+        cat: "chains",
+        fit: "contain",
+        x: 50,
+        y: 50,
+        imgs: ["ayatul kursi locket.jpg"],
+        desc: "Finely engraved Ayatul Kursi pendant chain."
+      },
+      {
+        id: 4,
+        name: "Ayatul Kursi Black",
+        price: 250,
+        cat: "chains",
+        fit: "contain",
+        x: 50,
+        y: 50,
+        imgs: ["ayatul kursi black.jpg"],
+        desc: "Dark finish Islamic aesthetic chain pendant."
+      },
+      {
+        id: 5,
+        name: "BY Locket",
+        price: 250,
+        cat: "pendants",
+        fit: "contain",
+        x: 50,
+        y: 50,
+        imgs: ["by locket.jpg"],
+        desc: "Minimal streetwear inspired aesthetic pendant."
+      }
     ];
 
     function loadProducts() {
@@ -338,31 +501,48 @@
 
     let products = loadProducts();
     let activeCat = "all";
-    let selectedProduct = products[0] || { name: "Item", price: 250 };
+    let selectedProduct = null;
     let adminUnlocked = false;
     let editingId = null;
+    let uploadedDataUrls = [];
 
     function toBanglaDigits(num) {
       const map = { "0":"০","1":"১","2":"২","3":"৩","4":"৪","5":"৫","6":"৬","7":"৭","8":"৮","9":"৯" };
       return String(num).replace(/\d/g, d => map[d]);
     }
 
+    function imgStyle(p) {
+      const fit = p.fit || "contain";
+      const x = Number.isFinite(Number(p.x)) ? p.x : 50;
+      const y = Number.isFinite(Number(p.y)) ? p.y : 50;
+      return `object-fit: ${fit}; object-position: ${x}% ${y}%;`;
+    }
+
     function renderProducts() {
       const grid = document.getElementById("productGrid");
       const list = activeCat === "all" ? products : products.filter(p => p.cat === activeCat);
-      grid.innerHTML = list.map(p => `
-        <div class="card">
-          <img src="${p.img}" alt="${p.name}" />
-          <div class="card-body">
-            <div>
-              <div class="card-title">${p.name}</div>
-              <div class="card-desc">${p.desc || ""}</div>
-              <div class="card-price">${toBanglaDigits(p.price)}৳</div>
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-msg">No items in this category yet. Coming soon!</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(p => {
+        const firstImg = (p.imgs && p.imgs[0]) ? p.imgs[0] : "";
+        return `
+          <div class="card" onclick="openModal(${p.id})">
+            <div class="card-media">
+              <img src="${firstImg}" alt="${p.name}" style="${imgStyle(p)}" />
             </div>
-            <button class="order-btn" onclick="pickProduct(${p.id})">Order Now</button>
+            <div class="card-body">
+              <div>
+                <div class="card-title">${p.name}</div>
+                <div class="card-desc">${p.desc || ""}</div>
+                <div class="card-price">${toBanglaDigits(p.price)}৳</div>
+              </div>
+              <button class="order-btn">View &amp; Order</button>
+            </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function filterCat(cat, btn) {
@@ -372,16 +552,35 @@
       renderProducts();
     }
 
-    function pickProduct(id) {
+    function openModal(id) {
       const found = products.find(p => p.id === id);
       if (!found) return;
       selectedProduct = found;
-      document.getElementById("designName").value = `${found.name} (${toBanglaDigits(found.price)}৳)`;
+
+      const imgs = (found.imgs && found.imgs.length) ? found.imgs : [""];
+      document.getElementById("modalCarousel").innerHTML = imgs.map(src =>
+        `<img src="${src}" alt="${found.name}" style="${imgStyle(found)}" />`
+      ).join("");
+      document.getElementById("swipeHint").style.display = imgs.length > 1 ? "block" : "none";
+
+      document.getElementById("modalTitle").innerText = found.name;
+      document.getElementById("modalPrice").innerText = toBanglaDigits(found.price) + "৳";
+      document.getElementById("modalDesc").innerText = found.desc || "Premium aesthetic accessory.";
+
       calcTotal();
-      document.getElementById("orderForm").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("productModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("productModal").classList.remove("open");
+    }
+
+    function closeModalOutside(e) {
+      if (e.target.id === "productModal") closeModal();
     }
 
     function calcTotal() {
+      if (!selectedProduct) return;
       const qty = parseInt(document.getElementById("prodQty").value, 10);
       const delivery = parseInt(document.getElementById("deliveryArea").value, 10);
       const unitPrice = Number(selectedProduct.price) || 250;
@@ -391,6 +590,7 @@
     }
 
     function sendWhatsApp() {
+      if (!selectedProduct) return;
       const qty = document.getElementById("prodQty").value;
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
@@ -432,33 +632,79 @@
     function lockAdmin() {
       adminUnlocked = false;
       editingId = null;
+      uploadedDataUrls = [];
+      document.getElementById("admPreview").innerHTML = "";
       document.getElementById("adminPanel").classList.remove("open");
+    }
+
+    function handleFileUpload(event) {
+      const files = Array.from(event.target.files || []).slice(0, 3);
+      uploadedDataUrls = [];
+      const preview = document.getElementById("admPreview");
+      preview.innerHTML = "";
+
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxW = 900;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const compressed = canvas.toDataURL("image/jpeg", 0.78);
+            uploadedDataUrls.push(compressed);
+            const thumb = document.createElement("img");
+            thumb.src = compressed;
+            preview.appendChild(thumb);
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
     function addOrSaveProduct() {
       const name = document.getElementById("admName").value.trim();
       const price = Number(document.getElementById("admPrice").value);
       const cat = document.getElementById("admCat").value;
-      const img = document.getElementById("admImg").value.trim();
+      const fit = document.getElementById("admFit").value;
+      const x = Number(document.getElementById("admX").value);
+      const y = Number(document.getElementById("admY").value);
+      const imgsRaw = document.getElementById("admImgs").value.trim();
       const desc = document.getElementById("admDesc").value.trim();
 
-      if (!name || !price || !img) {
-        alert("Name, Price, and Image Filename are required.");
+      const fileNames = imgsRaw.split(",").map(s => s.trim()).filter(Boolean);
+      const imgs = uploadedDataUrls.length ? uploadedDataUrls : fileNames;
+
+      if (!name || !price || !imgs.length) {
+        alert("Name, Price, and at least one photo/filename are required.");
         return;
       }
 
       if (editingId !== null) {
-        products = products.map(p => p.id === editingId ? { ...p, name, price, cat, img, desc } : p);
+        products = products.map(p => p.id === editingId ? { ...p, name, price, cat, fit, x, y, imgs, desc } : p);
         editingId = null;
       } else {
-        products.push({ id: Date.now(), name, price, cat, img, desc });
+        products.push({ id: Date.now(), name, price, cat, fit, x, y, imgs, desc });
       }
 
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+      } catch {
+        alert("Browser storage full for uploaded photos. Use GitHub image filenames for permanent items.");
+      }
+
       document.getElementById("admName").value = "";
       document.getElementById("admPrice").value = "";
-      document.getElementById("admImg").value = "";
+      document.getElementById("admImgs").value = "";
       document.getElementById("admDesc").value = "";
+      document.getElementById("admFileInput").value = "";
+      document.getElementById("admPreview").innerHTML = "";
+      uploadedDataUrls = [];
       renderProducts();
       renderAdminList();
     }
@@ -470,7 +716,12 @@
       document.getElementById("admName").value = p.name;
       document.getElementById("admPrice").value = p.price;
       document.getElementById("admCat").value = p.cat;
-      document.getElementById("admImg").value = p.img;
+      document.getElementById("admFit").value = p.fit || "contain";
+      document.getElementById("admX").value = p.x ?? 50;
+      document.getElementById("admY").value = p.y ?? 50;
+      const imgs = p.imgs || [];
+      const nonData = imgs.filter(src => !src.startsWith("data:"));
+      document.getElementById("admImgs").value = nonData.join(", ");
       document.getElementById("admDesc").value = p.desc || "";
     }
 
@@ -496,7 +747,7 @@
       const wrap = document.getElementById("adminList");
       wrap.innerHTML = products.map(p => `
         <div class="admin-list-item">
-          <span><strong>${p.name}</strong> — ${toBanglaDigits(p.price)}৳ (${p.img})</span>
+          <span><strong>${p.name}</strong> (${p.cat}) — ${toBanglaDigits(p.price)}৳</span>
           <span>
             <button class="btn-sm" onclick="editProduct(${p.id})">Edit</button>
             <button class="btn-sm" onclick="deleteProduct(${p.id})">Del</button>
@@ -506,10 +757,6 @@
     }
 
     renderProducts();
-    if (products[0]) {
-      document.getElementById("designName").value = `${products[0].name} (${toBanglaDigits(products[0].price)}৳)`;
-    }
-    calcTotal();
   </script>
 </body>
 </html>
