@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zaylo Aesthetics | Gothic &amp; Y2K Accessories</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: #0a0a0c; color: #f4f4f6; padding-bottom: 64px; }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 32px 16px 22px;
+      background: linear-gradient(180deg, #16161d 0%, #0a0a0c 100%);
+      border-bottom: 1px solid #23232c;
+    }
+    header h1 { font-size: 1.9rem; letter-spacing: 3px; text-transform: uppercase; color: #fff; }
+    .subtitle { color: #e4e4e7; margin-top: 6px; font-size: 0.98rem; font-weight: 500; }
+    .categories-sub { color: #8c8c9a; font-size: 0.84rem; margin-top: 4px; }
+
+    /* 2-Row Offer Badge */
+    .badge-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 14px;
+      background: #14141c;
+      border: 1px solid #2e2e3d;
+      padding: 10px 18px;
+      border-radius: 12px;
+    }
+    .badge-row-top { font-size: 0.82rem; color: #a1a1aa; }
+    .badge-row-bottom { font-size: 0.98rem; color: #fff; font-weight: 700; }
+
+    /* Category Filter */
+    .categories {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 18px 12px;
+    }
+    .cat-btn {
+      background: #14141a;
+      color: #a1a1aa;
+      border: 1px solid #2a2a36;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      transition: 0.2s;
+    }
+    .cat-btn.active, .cat-btn:hover {
+      background: #fff;
+      color: #0a0a0c;
+      border-color: #fff;
+      font-weight: 600;
+    }
+
+    /* 2-Column Grid (Mobile + Desktop) */
+    .grid {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .grid { gap: 18px; padding: 0 16px; }
+    }
+
+    .card {
+      background: #121218;
+      border: 1px solid #22222d;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      background: #1c1c24;
+    }
+    @media (min-width: 768px) {
+      .card img { height: 230px; }
+    }
+    .card-body {
+      padding: 11px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-title { font-size: 0.94rem; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .card-desc {
+      font-size: 0.76rem;
+      color: #8c8c9a;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-price { font-size: 0.98rem; font-weight: 700; color: #e4e4e7; margin-bottom: 10px; }
+    .order-btn {
+      width: 100%;
+      padding: 9px;
+      background: #fff;
+      color: #0a0a0c;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .order-btn:hover { background: #d4d4d8; }
+
+    /* Order Section */
+    .order-box {
+      max-width: 520px;
+      margin: 36px auto 0;
+      padding: 22px 18px;
+      background: #121218;
+      border: 1px solid #2a2a36;
+      border-radius: 14px;
+    }
+    .order-box h2 { font-size: 1.25rem; margin-bottom: 14px; text-align: center; }
+    label { display: block; font-size: 0.84rem; color: #a1a1aa; margin: 11px 0 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background: #0a0a0c;
+      border: 1px solid #2a2a36;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.92rem;
+    }
+    .total-box {
+      margin-top: 16px;
+      padding: 13px;
+      background: #181822;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+    .submit-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      background: #22c55e;
+      color: #052e16;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .note { text-align: center; font-size: 0.78rem; color: #71717a; margin-top: 10px; }
+
+    /* Footer & Locked Admin Panel */
+    footer {
+      max-width: 900px;
+      margin: 32px auto 0;
+      padding: 0 16px;
+      text-align: center;
+      color: #71717a;
+      font-size: 0.82rem;
+    }
+    .admin-trigger {
+      margin-top: 10px;
+      background: transparent;
+      border: 1px solid #2a2a36;
+      color: #a1a1aa;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+    .admin-panel {
+      display: none;
+      max-width: 680px;
+      margin: 18px auto 0;
+      padding: 18px;
+      background: #14141d;
+      border: 1px solid #3f3f52;
+      border-radius: 12px;
+      text-align: left;
+    }
+    .admin-panel.open { display: block; }
+    .admin-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .admin-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn-sm {
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid #3f3f52;
+      background: #22222e;
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .admin-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #242430;
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Zaylo Aesthetics</h1>
+    <p class="subtitle">Gothic &amp; Y2K Accessories</p>
+    <p class="categories-sub">Chains • Lockets • Bracelets • Rings • Earrings</p>
+    <div class="badge-wrap">
+      <div class="badge-row-top">Single ২৫০৳ &nbsp;|&nbsp; 2-Piece Combo ৪৫০৳</div>
+      <div class="badge-row-bottom">Inside Dhaka ৭০৳ &nbsp;|&nbsp; Outside Dhaka ১২০৳</div>
+    </div>
+  </header>
+
+  <div class="categories">
+    <button class="cat-btn active" onclick="filterCat('all', this)">All</button>
+    <button class="cat-btn" onclick="filterCat('gothic', this)">Gothic / Cross</button>
+    <button class="cat-btn" onclick="filterCat('islamic', this)">Ayatul Kursi</button>
+    <button class="cat-btn" onclick="filterCat('minimal', this)">Sword / Minimal</button>
+  </div>
+
+  <div class="grid" id="productGrid"></div>
+
+  <div class="order-box" id="orderForm">
+    <h2>Quick Order (COD &amp; Support)</h2>
+
+    <label>Selected Product</label>
+    <input type="text" id="designName" readonly />
+
+    <label>Quantity / Package</label>
+    <select id="prodQty" onchange="calcTotal()">
+      <option value="1">1 Piece</option>
+      <option value="2">2 Pieces (Combo rule if ২৫০৳)</option>
+    </select>
+
+    <label>Delivery Zone</label>
+    <select id="deliveryArea" onchange="calcTotal()">
+      <option value="70">Inside Dhaka — ৭০৳</option>
+      <option value="120">Outside Dhaka — ১২০৳</option>
+    </select>
+
+    <label>Full Name</label>
+    <input type="text" id="custName" placeholder="Your name" />
+
+    <label>Phone Number</label>
+    <input type="tel" id="custPhone" placeholder="01XXXXXXXXX" />
+
+    <label>Full Address</label>
+    <textarea id="custAddr" rows="2" placeholder="House, Road, Area, District"></textarea>
+
+    <div class="total-box">
+      <span>Total (COD):</span>
+      <span id="totalText">৩২০৳</span>
+    </div>
+
+    <button class="submit-btn" onclick="sendWhatsApp()">Order on WhatsApp</button>
+    <p class="note">Customers cannot edit products or prices. Orders go straight to WhatsApp.</p>
+  </div>
+
+  <footer>
+    <div>Zaylo Aesthetics • Cash on Delivery</div>
+    <button class="admin-trigger" onclick="openAdmin()">Owner Admin Lock</button>
+
+    <div class="admin-panel" id="adminPanel">
+      <h3 style="margin-bottom:10px; font-size:1rem;">Owner Product Manager (PIN Protected)</h3>
+      <div class="admin-row">
+        <div>
+          <label>Product Name</label>
+          <input type="text" id="admName" placeholder="e.g. Gothic Cross Pendant" />
+        </div>
+        <div>
+          <label>Price (BDT number, e.g. 350)</label>
+          <input type="number" id="admPrice" placeholder="250" />
+        </div>
+        <div>
+          <label>Category</label>
+          <select id="admCat">
+            <option value="gothic">gothic</option>
+            <option value="islamic">islamic</option>
+            <option value="minimal">minimal</option>
+          </select>
+        </div>
+        <div>
+          <label>Image Filename (in repo root)</label>
+          <input type="text" id="admImg" placeholder="black cross locket.jpg" />
+        </div>
+      </div>
+      <label>Description</label>
+      <input type="text" id="admDesc" placeholder="Short product description" />
+
+      <div class="admin-actions">
+        <button class="btn-sm" onclick="addOrSaveProduct()">Save Product</button>
+        <button class="btn-sm" onclick="exportProducts()">Copy JSON for GitHub</button>
+        <button class="btn-sm" onclick="resetDefaultProducts()">Reset to Default</button>
+        <button class="btn-sm" onclick="lockAdmin()">Lock</button>
+      </div>
+      <textarea id="exportBox" rows="3" style="margin-top:10px; font-size:0.75rem;" placeholder="JSON export appears here so you can paste into GitHub if needed"></textarea>
+      <div id="adminList" style="margin-top:12px;"></div>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "8801XXXXXXXXX";
+    const ADMIN_PIN = "2026"; // Change this to your own PIN
+    const STORAGE_KEY = "zaylo_products_v1";
+
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: "Gothic Cross Pendant", price: 250, cat: "gothic", img: "black cross locket.jpg", desc: "Matte black stainless steel cross pendant." },
+      { id: 2, name: "Sword Locket", price: 250, cat: "minimal", img: "sword locket.jpg", desc: "Y2K sword pendant with chain." },
+      { id: 3, name: "Ayatul Kursi Locket", price: 250, cat: "islamic", img: "ayatul kursi locket.jpg", desc: "Engraved Ayatul Kursi pendant." },
+      { id: 4, name: "Ayatul Kursi Black", price: 250, cat: "islamic", img: "ayatul kursi black.jpg", desc: "Dark finish Islamic locket." },
+      { id: 5, name: "BY Locket", price: 250, cat: "minimal", img: "by locket.jpg", desc: "Minimal streetwear pendant." }
+    ];
+
+    function loadProducts() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(saved) && saved.length ? saved : [...DEFAULT_PRODUCTS];
+      } catch {
+        return [...DEFAULT_PRODUCTS];
+      }
+    }
+
+    let products = loadProducts();
+    let activeCat = "all";
+    let selectedProduct = products[0] || { name: "Item", price: 250 };
+    let adminUnlocked = false;
+    let editingId = null;
+
+    function toBanglaDigits(num) {
+      const map = { "0":"০","1":"১","2":"২","3":"৩","4":"৪","5":"৫","6":"৬","7":"৭","8":"৮","9":"৯" };
+      return String(num).replace(/\d/g, d => map[d]);
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const list = activeCat === "all" ? products : products.filter(p => p.cat === activeCat);
+      grid.innerHTML = list.map(p => `
+        <div class="card">
+          <img src="${p.img}" alt="${p.name}" />
+          <div class="card-body">
+            <div>
+              <div class="card-title">${p.name}</div>
+              <div class="card-desc">${p.desc || ""}</div>
+              <div class="card-price">${toBanglaDigits(p.price)}৳</div>
+            </div>
+            <button class="order-btn" onclick="pickProduct(${p.id})">Order Now</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function pickProduct(id) {
+      const found = products.find(p => p.id === id);
+      if (!found) return;
+      selectedProduct = found;
+      document.getElementById("designName").value = `${found.name} (${toBanglaDigits(found.price)}৳)`;
+      calcTotal();
+      document.getElementById("orderForm").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function calcTotal() {
+      const qty = parseInt(document.getElementById("prodQty").value, 10);
+      const delivery = parseInt(document.getElementById("deliveryArea").value, 10);
+      const unitPrice = Number(selectedProduct.price) || 250;
+      let subtotal = unitPrice * qty;
+      if (qty === 2 && unitPrice === 250) subtotal = 450;
+      document.getElementById("totalText").innerText = toBanglaDigits(subtotal + delivery) + "৳";
+    }
+
+    function sendWhatsApp() {
+      const qty = document.getElementById("prodQty").value;
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const areaEl = document.getElementById("deliveryArea");
+      const area = areaEl.options[areaEl.selectedIndex].text;
+      const addr = document.getElementById("custAddr").value.trim();
+      const total = document.getElementById("totalText").innerText;
+
+      if (!name || !phone || !addr) {
+        alert("Please fill in Name, Phone Number, and Address.");
+        return;
+      }
+
+      const msg =
+        `New Order - Zaylo Aesthetics%0A` +
+        `Product: ${selectedProduct.name} (x${qty})%0A` +
+        `Name: ${name}%0A` +
+        `Phone: ${phone}%0A` +
+        `Area: ${area}%0A` +
+        `Address: ${addr}%0A` +
+        `Total (COD): ${total}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    }
+
+    function openAdmin() {
+      if (!adminUnlocked) {
+        const pin = prompt("Enter Owner PIN:");
+        if (pin !== ADMIN_PIN) {
+          alert("Wrong PIN.");
+          return;
+        }
+        adminUnlocked = true;
+      }
+      document.getElementById("adminPanel").classList.add("open");
+      renderAdminList();
+    }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      editingId = null;
+      document.getElementById("adminPanel").classList.remove("open");
+    }
+
+    function addOrSaveProduct() {
+      const name = document.getElementById("admName").value.trim();
+      const price = Number(document.getElementById("admPrice").value);
+      const cat = document.getElementById("admCat").value;
+      const img = document.getElementById("admImg").value.trim();
+      const desc = document.getElementById("admDesc").value.trim();
+
+      if (!name || !price || !img) {
+        alert("Name, Price, and Image Filename are required.");
+        return;
+      }
+
+      if (editingId !== null) {
+        products = products.map(p => p.id === editingId ? { ...p, name, price, cat, img, desc } : p);
+        editingId = null;
+      } else {
+        products.push({ id: Date.now(), name, price, cat, img, desc });
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+      document.getElementById("admName").value = "";
+      document.getElementById("admPrice").value = "";
+      document.getElementById("admImg").value = "";
+      document.getElementById("admDesc").value = "";
+      renderProducts();
+      renderAdminList();
+    }
+
+    function editProduct(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      editingId = id;
+      document.getElementById("admName").value = p.name;
+      document.getElementById("admPrice").value = p.price;
+      document.getElementById("admCat").value = p.cat;
+      document.getElementById("admImg").value = p.img;
+      document.getElementById("admDesc").value = p.desc || "";
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(p => p.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+      renderProducts();
+      renderAdminList();
+    }
+
+    function resetDefaultProducts() {
+      localStorage.removeItem(STORAGE_KEY);
+      products = [...DEFAULT_PRODUCTS];
+      renderProducts();
+      renderAdminList();
+    }
+
+    function exportProducts() {
+      document.getElementById("exportBox").value = JSON.stringify(products, null, 2);
+    }
+
+    function renderAdminList() {
+      const wrap = document.getElementById("adminList");
+      wrap.innerHTML = products.map(p => `
+        <div class="admin-list-item">
+          <span><strong>${p.name}</strong> — ${toBanglaDigits(p.price)}৳ (${p.img})</span>
+          <span>
+            <button class="btn-sm" onclick="editProduct(${p.id})">Edit</button>
+            <button class="btn-sm" onclick="deleteProduct(${p.id})">Del</button>
+          </span>
+        </div>
+      `).join("");
+    }
+
+    renderProducts();
+    if (products[0]) {
+      document.getElementById("designName").value = `${products[0].name} (${toBanglaDigits(products[0].price)}৳)`;
+    }
+    calcTotal();
+  </script>
+</body>
+</html>
