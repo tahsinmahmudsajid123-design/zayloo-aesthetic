@@ -516,7 +516,7 @@
         fit: "contain",
         x: 50,
         y: 50,
-        imgs: ["ayatul kursi black.jpg"],
+        imgs: ["ayatul kursi blaclk.jpg"],
         desc: "Dark finish Islamic aesthetic chain pendant."
       },
       {
@@ -527,7 +527,7 @@
         fit: "contain",
         x: 50,
         y: 50,
-        imgs: ["by locket.jpg"],
+        imgs: ["try locket.jpg"],
         desc: "Minimal streetwear inspired aesthetic pendant."
       }
     ];
@@ -535,7 +535,28 @@
     function loadProducts() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return Array.isArray(saved) && saved.length ? saved : [...DEFAULT_PRODUCTS];
+        if (!Array.isArray(saved) || !saved.length) return [...DEFAULT_PRODUCTS];
+
+        // Match older saved catalogs to the current filters and photo filenames.
+        const categoryAliases = new Map([
+          ["gothic", "pendants"],
+          ["minimal", "pendants"],
+          ["islamic", "chains"]
+        ]);
+        const imageAliases = new Map([
+          ["ayatul kursi black.jpg", "ayatul kursi blaclk.jpg"],
+          ["by locket.jpg", "try locket.jpg"]
+        ]);
+        return saved.map(({ img, ...product }) => {
+          const imgs = Array.isArray(product.imgs) && product.imgs.length
+            ? product.imgs
+            : [img].filter(Boolean);
+          return {
+            ...product,
+            cat: categoryAliases.get(product.cat) ?? product.cat,
+            imgs: imgs.map(src => imageAliases.get(src) ?? src)
+          };
+        });
       } catch {
         return [...DEFAULT_PRODUCTS];
       }
